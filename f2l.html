@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="f2l-lessons.js"></script>
   <script defer src="cube.js"></script>
+  <script defer src="move-player.js"></script>
   <script defer src="f2l-view.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -23,6 +24,7 @@
       <nav class="module-nav" aria-label="学习模块">
         <a href="./f2l.html" aria-label="F2L 前两层" aria-current="page">F2L</a>
         <a href="./index.html" aria-label="OLL 顶层朝向">OLL</a>
+        <a href="./pll.html" aria-label="PLL 顶层顺序">PLL</a>
       </nav>
       <nav class="page-tools" aria-label="页面导航">
         <a href="#catalog">公式索引</a>
@@ -39,7 +41,7 @@
     </header>
 
     <div id="lesson-dock" class="lesson-dock">
-      <section class="lesson f2l-lesson" id="lesson" aria-labelledby="case-title">
+      <section class="lesson f2l-lesson step-lesson" id="lesson" aria-labelledby="case-title">
         <div class="case-intro">
           <div class="case-meta"><span id="case-id" class="case-id"></span><span id="case-group"></span></div>
           <h2 id="case-title" tabindex="-1">角棱配对</h2>

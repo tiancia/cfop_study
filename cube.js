@@ -27,10 +27,10 @@ const cubeArt = (() => {
   // Rotation axis, outward direction, and which layers move along that axis.
   const layers = {
     R: [0, 1, outer], L: [0, -1, outer], r: [0, 1, wide], l: [0, -1, wide],
-    U: [1, 1, outer], D: [1, -1, outer], d: [1, -1, wide],
-    F: [2, 1, outer], B: [2, -1, outer], f: [2, 1, wide],
+    U: [1, 1, outer], D: [1, -1, outer], u: [1, 1, wide], d: [1, -1, wide],
+    F: [2, 1, outer], B: [2, -1, outer], f: [2, 1, wide], b: [2, -1, wide],
     M: [0, -1, middle], E: [1, -1, middle],
-    x: [0, 1, whole], y: [1, 1, whole],
+    x: [0, 1, whole], y: [1, 1, whole], z: [2, 1, whole],
   };
 
   function turn([x, y, z], axis, sign) {
@@ -39,10 +39,10 @@ const cubeArt = (() => {
     return [-sign * y, sign * x, z];
   }
 
-  function parseMoves(algorithm) {
-    const expanded = algorithm.replaceAll("M下", "M").replaceAll("M上", "M'")
-      .replace(/\(([^()]+)\)2/g, "$1 $1").replace(/[()\s]/g, "");
-    const moves = expanded.match(/[RLUDFBrlfdMExy]2?'?/g) || [];
+  function parseMoves(algorithm, { keepNotation = false } = {}) {
+    const notation = keepNotation ? algorithm : algorithm.replaceAll("M下", "M").replaceAll("M上", "M'");
+    const expanded = notation.replace(/\(([^()]+)\)2/g, "$1 $1").replace(/[()\s]/g, "");
+    const moves = expanded.match(/M[上下]|[RLUDFBrludfbMExyz]2?'?/g) || [];
     if (moves.join("") !== expanded) throw new Error("无法识别公式中的转动记号：" + algorithm);
     return moves;
   }
@@ -95,15 +95,41 @@ const cubeArt = (() => {
     return { diagram, corner, edge };
   }
 
-  function topPattern(state) {
-    const yellow = colors => colors.map(color => color === "U");
+  const topPieces = slots.filter(slot => slot.face === "U")
+    .map(slot => pieces.get(slot.point.map(Math.sign).join()));
+  const pieceKey = (piece, state) => piece.map(({ face, index }) => state[face][index]).sort().join("");
+  const topHomes = new Map(topPieces.map((piece, index) => [pieceKey(piece, solved), index]));
+
+  // Each arrow takes the piece at this starting position to its solved position.
+  function pllCycles(start) {
+    const destination = topPieces.map(piece => topHomes.get(pieceKey(piece, start)));
+    const visited = new Set();
+    const cycles = [];
+    for (let from = 0; from < destination.length; from++) {
+      if (visited.has(from)) continue;
+      const cycle = [];
+      for (let at = from; !visited.has(at); at = destination[at]) {
+        cycle.push(at);
+        visited.add(at);
+      }
+      if (cycle.length > 1) cycles.push(cycle);
+    }
+    return cycles;
+  }
+
+  function topRows(state) {
     return {
-      top: yellow(state.U),
-      back: yellow(state.B.slice(0, 3).reverse()),
-      front: yellow(state.F.slice(0, 3)),
-      left: yellow(state.L.slice(0, 3)),
-      right: yellow(state.R.slice(0, 3).reverse()),
+      top: state.U,
+      back: state.B.slice(0, 3).reverse(),
+      front: state.F.slice(0, 3),
+      left: state.L.slice(0, 3),
+      right: state.R.slice(0, 3).reverse(),
     };
+  }
+
+  function topPattern(state) {
+    return Object.fromEntries(Object.entries(topRows(state))
+      .map(([side, colors]) => [side, colors.map(color => color === "U")]));
   }
 
   function context(canvas, width, height, scale = 3) {
@@ -121,27 +147,61 @@ const cubeArt = (() => {
     ctx.fill();
   }
 
-  function drawTop(canvas, state) {
+  function drawArrow(ctx, from, to, twoWay, color) {
+    const dx = to[0] - from[0], dy = to[1] - from[1];
+    const end = Math.hypot(dx, dy) - 4;
+    ctx.save();
+    ctx.translate(...from);
+    ctx.rotate(Math.atan2(dy, dx));
+    ctx.strokeStyle = ctx.fillStyle = color;
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(twoWay ? 6 : 4, 0);
+    ctx.lineTo(end - 2, 0);
+    ctx.stroke();
+    function head(x, direction) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x - direction * 8, -4.2);
+      ctx.lineTo(x - direction * 8, 4.2);
+      ctx.closePath();
+      ctx.fill();
+    }
+    head(end, 1);
+    if (twoWay) head(4, -1);
+    ctx.restore();
+  }
+
+  function drawTop(canvas, state, { fullColor = false, cycles = [] } = {}) {
     const ctx = context(canvas, 136, 136);
-    const pattern = topPattern(state);
-    const yellow = "#ffda43";
+    const rows = topRows(state);
     const plastic = "#273c42";
+    const center = i => [36 + (i % 3) * 32, 36 + Math.floor(i / 3) * 32];
     fillRoundRect(ctx, 18, 18, 100, 100, 5, plastic);
-    pattern.top.forEach((isYellow, i) => {
-      const x = 21 + (i % 3) * 32;
-      const y = 21 + Math.floor(i / 3) * 32;
-      fillRoundRect(ctx, x, y, 30, 30, 2.5, isYellow ? yellow : "#a6b6bc");
+    rows.top.forEach((color, i) => {
+      const [x, y] = center(i);
+      fillRoundRect(ctx, x - 15, y - 15, 30, 30, 2.5, fullColor || color === "U" ? palette[color] : "#a6b6bc");
     });
-    function bar(x, y, w, h) {
+    function bar(x, y, w, h, color) {
+      if (!fullColor && color !== "U") return;
       fillRoundRect(ctx, x, y, w, h, 2.2, plastic);
-      fillRoundRect(ctx, x + 1.3, y + 1.3, w - 2.6, h - 2.6, 1.2, yellow);
+      fillRoundRect(ctx, x + 1.3, y + 1.3, w - 2.6, h - 2.6, 1.2, palette[color]);
     }
     for (let i = 0; i < 3; i++) {
       const start = 22 + i * 32;
-      if (pattern.back[i]) bar(start, 6, 28, 8);
-      if (pattern.front[i]) bar(start, 122, 28, 8);
-      if (pattern.left[i]) bar(6, start, 8, 28);
-      if (pattern.right[i]) bar(122, start, 8, 28);
+      bar(start, 6, 28, 8, rows.back[i]);
+      bar(start, 122, 28, 8, rows.front[i]);
+      bar(6, start, 8, 28, rows.left[i]);
+      bar(122, start, 8, 28, rows.right[i]);
+    }
+    for (const cycle of cycles) {
+      const color = cycle[0] % 2 === 0 ? "#66366e" : "#145e54";
+      const twoWay = cycle.length === 2;
+      const arrows = twoWay ? 1 : cycle.length;
+      for (let i = 0; i < arrows; i++) {
+        drawArrow(ctx, center(cycle[i]), center(cycle[(i + 1) % cycle.length]), twoWay, color);
+      }
     }
   }
 
@@ -156,6 +216,7 @@ const cubeArt = (() => {
     B: "#518fce", R: "#ff9352", L: "#e96166",
     neutral: "#c8d3d1",
   };
+  const colorNames = { U: "黄", D: "白", F: "绿", B: "蓝", R: "橙", L: "红" };
 
   // The even indices around a face centre are corners, the odd indices are edges.
   function markPiece(ctx, x, y, index, radius) {
@@ -264,5 +325,5 @@ const cubeArt = (() => {
     }
   }
 
-  return { before, parseMoves, afterMove, focusPair, topPattern, drawTop, drawCube, drawNet };
+  return { before, parseMoves, afterMove, focusPair, pllCycles, topPattern, drawTop, drawCube, drawNet, colorNames };
 })();

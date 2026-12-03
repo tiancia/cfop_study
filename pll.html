@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf9">
+  <meta name="description" content="魔方小站 PLL 3.0 全部 21 式的离线图文练习册。对照侧面色条和置换箭头识别顶层，再逐步练习到六面复原。">
+  <title>PLL 顶层顺序 · CFOP 练习册</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="pll-lessons.js"></script>
+  <script defer src="cube.js"></script>
+  <script defer src="move-player.js"></script>
+  <script defer src="pll-view.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-module="pll">
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="./index.html" aria-label="CFOP 练习册首页">
+        <canvas id="brand-cube" width="36" height="33" aria-hidden="true"></canvas>
+        <span><b>CFOP</b> 练习册</span>
+      </a>
+      <nav class="module-nav" aria-label="学习模块">
+        <a href="./f2l.html" aria-label="F2L 前两层">F2L</a>
+        <a href="./index.html" aria-label="OLL 顶层朝向">OLL</a>
+        <a href="./pll.html" aria-label="PLL 顶层顺序" aria-current="page">PLL</a>
+      </nav>
+      <nav class="page-tools" aria-label="页面导航">
+        <a href="#catalog">公式索引</a>
+        <button type="button" id="open-notation" aria-haspopup="dialog">转动记号</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <header class="page-intro">
+      <h1><span lang="en">PLL</span> 顶层顺序</h1>
+      <p>完成 OLL 后，保持白底黄顶。看四个侧面顶排的颜色，找出需要换位的角和棱。俯视图下边朝前，箭头指向每块的归位位置。</p>
+      <p class="print-legend">外围色条是四个侧面的顶排。双向箭头表示两块互换，单向箭头首尾相接表示三块循环。</p>
+    </header>
+
+    <div id="lesson-dock" class="lesson-dock">
+      <section class="lesson step-lesson" id="lesson" aria-labelledby="case-title">
+        <div class="case-intro">
+          <div class="case-meta"><span id="case-id" class="case-id"></span><span id="case-group"></span></div>
+          <h2 id="case-title" tabindex="-1">顶层换位</h2>
+          <p id="recognition"></p>
+        </div>
+        <figure class="diagram-panel">
+          <div class="diagram-heading">
+            <strong id="pll-phase">起手摆位</strong>
+            <span class="view-label" id="front-label"></span>
+          </div>
+          <div class="diagram-pair">
+            <div class="diagram-view physical">
+              <canvas id="physical-cube" role="img" width="272" height="248" aria-label="顶层换位的立体图"></canvas>
+              <span class="view-label">立体图</span>
+            </div>
+            <div class="diagram-view flat">
+              <canvas id="top-diagram" role="img" width="136" height="136" aria-label="顶层换位的俯视图"></canvas>
+              <span class="front-edge"><i></i>前<i></i></span>
+              <span class="view-label">俯视图</span>
+            </div>
+          </div>
+          <figcaption>起手换位<div class="pll-routes" id="cycle-list"></div></figcaption>
+        </figure>
+        <div class="case-instructions">
+          <div class="formula-box">
+            <div class="formula-label">转动公式</div>
+            <div class="formula" id="algorithm" lang="en"></div>
+          </div>
+          <div class="move-player">
+            <div class="move-caption" aria-live="polite"><strong id="move-label"></strong><span id="move-hint"></span></div>
+            <div class="move-controls">
+              <button type="button" id="back-move">上一步</button>
+              <div class="move-progress">
+                <input type="range" id="move-step" min="0" value="0" aria-label="选择公式步骤">
+                <span id="move-count"></span>
+              </div>
+              <button type="button" id="forward-move">下一步</button>
+            </div>
+          </div>
+          <p class="tip"><strong>手法提示</strong><span id="case-tip"></span></p>
+          <p class="slot-check"><strong>归位检查</strong>四侧的顶排应分别与中心同色。实物练习时，若四侧各自已成一排同色，可用 U、U′ 或 U2 对齐中心。</p>
+        </div>
+        <nav class="case-nav" aria-label="切换公式">
+          <span id="position" class="position"></span>
+          <button type="button" id="open-lesson" aria-haspopup="dialog" aria-controls="lesson-dialog">展开图解</button>
+          <div class="step-buttons">
+            <button type="button" id="previous">上一式</button>
+            <button type="button" id="next">下一式</button>
+          </div>
+        </nav>
+      </section>
+    </div>
+    <span class="sr-only" role="status" id="case-status"></span>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-header">
+        <h2 id="catalog-title">公式索引</h2>
+        <div id="group-filters" class="group-filters" role="group" aria-label="按原教程分组筛选"></div>
+      </div>
+      <p class="catalog-note" id="catalog-note"></p>
+      <div id="case-grid" class="case-grid"></div>
+    </section>
+    <noscript><p>请启用浏览器的 JavaScript，以显示置换图和转动步骤。</p></noscript>
+  </main>
+
+  <footer class="page-width site-footer">
+    <span>CFOP 练习册</span>
+    <a href="http://www.rubik.com.cn/fridrich3.htm#alglist" target="_blank" rel="noopener noreferrer">魔方小站 PLL 3.0 原教程</a>
+  </footer>
+
+  <dialog id="lesson-dialog" class="lesson-dialog" aria-labelledby="case-title">
+    <form method="dialog" class="lesson-dialog-bar"><button class="close-button" autofocus>收起图解</button></form>
+  </dialog>
+  <dialog id="notation-dialog" aria-labelledby="notation-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="notation-title">转动记号</h2>
+        <form method="dialog"><button class="close-button" aria-label="关闭转动记号" autofocus>关闭</button></form>
+      </div>
+      <p>从左到右读公式，每一步都按此刻的握法判断方向。</p>
+      <dl class="notation-list">
+        <div><dt>R / L</dt><dd>右面 / 左面。正对要转的面，单写字母就是顺时针转 90°。</dd></div>
+        <div><dt>U / D</dt><dd>顶面 / 底面。判断底面的顺逆时针时，从下往上看。</dd></div>
+        <div><dt>F / B</dt><dd>前面 / 后面。判断后面的方向时，想象正对背面。</dd></div>
+        <div><dt>′ / 2</dt><dd>撇号表示逆时针，数字 2 表示半圈。R2′ 按逆时针转 180°。</dd></div>
+        <div><dt>u / d / b</dt><dd>上面两层 / 下面两层 / 后面两层一起转，方向与对应的大写字母相同。</dd></div>
+        <div><dt>M2 / M上</dt><dd>只转左右两面之间的中层。M2 转半圈，M上 即 M′，从前面看把中列向上拨 90°。</dd></div>
+        <div><dt>x / y / z</dt><dd>整个魔方沿 R / U / F 的方向转。z 是正对前面顺时针转体，黄面从上方转到右侧。</dd></div>
+        <div><dt>(…) / (…)2</dt><dd>括号内是连贯的一段手法。括号后的 2 表示整段做两遍。</dd></div>
+      </dl>
+    </div>
+  </dialog>
+</body>
+</html>

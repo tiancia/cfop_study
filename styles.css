@@ -125,10 +125,14 @@ h1 span { font-weight: 730; }
 .move-progress { display: flex; flex: 1; align-items: center; gap: .55rem; min-width: 0; }
 .move-progress input { flex: 1; width: 0; min-width: 0; height: 1.8rem; margin: 0; accent-color: var(--teal); cursor: pointer; }
 #move-count { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .8rem; }
-.f2l-lesson .formula b { font-weight: inherit; border-radius: .16rem; }
+.step-lesson .formula b { font-weight: inherit; border-radius: .16rem; }
 .formula b[aria-current="step"] { background: #24594f; color: white; outline: 2px solid #24594f; }
 .slot-check { margin-top: .65rem; color: var(--muted); font-size: .9rem; }
 .slot-check strong { color: var(--teal); margin-right: .55rem; }
+.pll-routes p { display: flex; align-items: baseline; gap: .55rem; }
+.pll-routes strong { flex: none; }
+.pll-routes .corners { color: #66366e; }
+.pll-routes .edges { color: #145e54; }
 .group-picker { display: flex; align-items: center; gap: .6rem; max-width: 100%; color: var(--muted); font-size: .9rem; white-space: nowrap; }
 .group-picker select { min-width: 0; max-width: 100%; padding: .42rem .6rem; border: 1px solid #b9c9c5; border-radius: .45rem; background: var(--paper); color: var(--ink); font: inherit; }
 
@@ -205,7 +209,7 @@ html:has(.lesson-dialog[open]) { overflow: hidden; }
   .lesson-dock .move-player { display: flex; align-items: center; gap: 1rem; }
   .lesson-dock .move-controls { flex: 1; }
   .lesson-dock .move-caption { display: flex; order: 1; flex: 1; font-size: .8rem; }
-  .lesson-dock .lesson:not(.f2l-lesson) .tip { display: block; margin-top: .5rem; font-size: .85rem; line-height: 1.5; }
+  .lesson-dock .lesson:not(.step-lesson) .tip { display: block; margin-top: .5rem; font-size: .85rem; line-height: 1.5; }
 }
 @media (max-width: 62rem) {
   :root { --page-width: min(72rem, calc(100% - 3rem)); }
@@ -276,9 +280,14 @@ html:has(.lesson-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 23.5rem) {
   .lesson-dock .lesson { grid-template-areas: "intro intro" "art instructions" "controls controls"; }
+  .lesson-dock .step-lesson { grid-template-areas: "intro intro" "art instructions" "player player" "controls controls"; }
   .lesson-dock .case-intro { border-bottom: 1px solid var(--line); padding-block: .35rem; }
   .lesson-dock .case-instructions { align-content: center; min-height: 7rem; }
-  .lesson-dock .f2l-lesson .case-instructions { min-height: 7.6rem; }
+  .lesson-dock .step-lesson .case-instructions { display: contents; }
+  .lesson-dock .step-lesson .formula-box { grid-area: instructions; align-self: center; margin: .35rem .55rem; }
+  .lesson-dock .move-player { grid-area: player; margin: 0; padding: .2rem .55rem; border-top: 1px solid var(--line); }
+  .lesson-dialog .move-progress { flex-direction: column; gap: 0; }
+  .lesson-dialog .move-progress input { width: 100%; height: 1.3rem; flex: none; }
   .lesson-dock .formula { min-height: 0; }
   .lesson-dock .position { display: none; }
   .lesson-dock #open-lesson { margin-right: auto; }

@@ -1,9 +1,14 @@
 (() => {
   const byId = id => document.getElementById(id);
   const displayAlg = alg => alg.replaceAll("'", "′");
-  const isF2l = document.body.dataset.module === "f2l";
-  const lessons = isF2l ? f2lLessons : ollLessons;
-  const groups = isF2l ? f2lGroups : ollGroups;
+  function currentCourse() {
+    switch (document.body.dataset.module) {
+      case "f2l": return { lessons: f2lLessons, groups: f2lGroups, view: f2lView, numbered: true };
+      case "pll": return { lessons: pllLessons, groups: pllGroups, view: pllView };
+      default: return { lessons: ollLessons, groups: ollGroups };
+    }
+  }
+  const { lessons, groups, view, numbered } = currentCourse();
   const groupOf = lesson => lesson.group ?? Number(lesson.id.split("-")[0]);
   const states = lessons.map(lesson => cubeArt.before(lesson.alg));
   const groupCounts = groups.map((_, i) => lessons.filter(lesson => groupOf(lesson) === i + 1).length);
@@ -15,12 +20,12 @@
   }
 
   function linkCaseReferences(text) {
-    const references = isF2l ? /第 (\d+) 式/g : /\b(\d+-\d+)\b/g;
+    const references = numbered ? /第 (\d+) 式/g : /\b(\d+-\d+)\b/g;
     return text.replace(references, (label, id) =>
       `<a href="${caseLink(id)}" aria-label="查看公式 ${id}">${label}</a>`);
   }
 
-  const drawCard = isF2l ? f2lView.drawCard : cubeArt.drawTop;
+  const drawCard = view ? view.drawCard : cubeArt.drawTop;
   const cards = lessons.map((lesson, i) => {
     const card = document.createElement("a");
     card.className = "case-card";
@@ -70,13 +75,13 @@
     selected = index;
     const lesson = lessons[index];
     const group = groupOf(lesson);
-    byId("case-id").textContent = isF2l ? `第 ${lesson.id} 式` : lesson.id;
+    byId("case-id").textContent = numbered ? `第 ${lesson.id} 式` : lesson.id;
     byId("case-group").textContent = [`第 ${group} 组`, groups[group - 1].title].filter(Boolean).join("　");
     byId("case-title").textContent = lesson.title;
-    if (isF2l) {
-      f2lView.show(lesson, states[index]);
+    if (lesson.recognize) byId("recognition").innerHTML = linkCaseReferences(lesson.recognize);
+    if (view) {
+      view.show(lesson, states[index]);
     } else {
-      byId("recognition").innerHTML = linkCaseReferences(lesson.recognize);
       const chunks = displayAlg(lesson.alg).match(/\([^)]+\)2?|[^\s]+/g);
       byId("algorithm").innerHTML = chunks.map(chunk => `<span>${chunk}</span>`).join(" ");
       cubeArt.drawCube(byId("physical-cube"), states[index]);
