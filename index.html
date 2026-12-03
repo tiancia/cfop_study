@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf9">
+  <meta name="description" content="魔方小站 CFOP 教程全部 57 个 OLL 公式的离线图文练习册。白底黄顶，对照立体图和俯视图练习顶层朝向。">
+  <title>OLL 顶层朝向 · CFOP 练习册</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="lessons.js"></script>
+  <script defer src="cube.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="./index.html" aria-label="CFOP 练习册首页">
+        <canvas id="brand-cube" width="36" height="33" aria-hidden="true"></canvas>
+        <span><b>CFOP</b> 练习册</span>
+      </a>
+      <nav class="module-nav" aria-label="学习模块">
+        <a href="./f2l.html" aria-label="F2L 前两层">F2L</a>
+        <a href="./index.html" aria-label="OLL 顶层朝向" aria-current="page">OLL</a>
+      </nav>
+      <nav class="page-tools" aria-label="页面导航">
+        <a href="#catalog">公式索引</a>
+        <button type="button" id="open-notation" aria-haspopup="dialog">转动记号</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <header class="page-intro">
+      <h1><span lang="en">OLL</span> 顶层朝向</h1>
+      <p>完成前两层后，按魔方小站的教学顺序，分 7 组练习全部 57 个顶层翻色公式。</p>
+      <p class="print-legend">黄面朝上，白面朝下。俯视图下边是前面，外围的短黄条表示侧面的黄色贴纸。</p>
+    </header>
+
+    <div id="lesson-dock" class="lesson-dock">
+      <section class="lesson" id="lesson" aria-labelledby="case-title">
+        <div class="case-intro">
+          <div class="case-meta"><span id="case-id" class="case-id"></span><span id="case-group"></span></div>
+          <h2 id="case-title" tabindex="-1">公式图解</h2>
+          <p id="recognition"></p>
+        </div>
+        <figure class="diagram-panel">
+          <div class="diagram-heading">
+            <strong>起手摆位</strong>
+            <span class="orientation"><i class="sticker yellow"></i>黄面朝上<i class="sticker white"></i>白面朝下</span>
+          </div>
+          <div class="diagram-pair">
+            <div class="diagram-view physical">
+              <canvas id="physical-cube" role="img" width="272" height="248" aria-label="起手摆位的立体图"></canvas>
+              <span class="view-label">立体图（绿心朝前）</span>
+            </div>
+            <div class="diagram-view flat">
+              <canvas id="top-diagram" role="img" width="136" height="136" aria-label="黄色贴纸的俯视图"></canvas>
+              <span class="front-edge"><i></i>前<i></i></span>
+              <span class="view-label">俯视图</span>
+            </div>
+          </div>
+          <figcaption>只需对齐黄贴纸。俯视图下边朝前，短黄条在侧面。</figcaption>
+        </figure>
+        <div class="case-instructions">
+          <div class="formula-box">
+            <div class="formula-label">转动公式</div>
+            <div class="formula" id="algorithm" lang="en"></div>
+          </div>
+          <p class="tip"><strong>手法提示</strong><span id="case-tip"></span></p>
+        </div>
+        <nav class="case-nav" aria-label="切换公式">
+          <span id="position" class="position"></span>
+          <button type="button" id="open-lesson" aria-haspopup="dialog" aria-controls="lesson-dialog">展开图解</button>
+          <div class="step-buttons">
+            <button type="button" id="previous">上一式</button>
+            <button type="button" id="next">下一式</button>
+          </div>
+        </nav>
+      </section>
+    </div>
+    <span class="sr-only" role="status" id="case-status"></span>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-header">
+        <h2 id="catalog-title">公式索引</h2>
+        <div id="group-filters" class="group-filters" role="group" aria-label="按原教程分组筛选"></div>
+      </div>
+      <p class="catalog-note" id="catalog-note"></p>
+      <div id="case-grid" class="case-grid"></div>
+    </section>
+
+    <noscript><p>请启用浏览器的 JavaScript，以显示魔方图和公式。</p></noscript>
+  </main>
+
+  <footer class="page-width site-footer">
+    <span>CFOP 练习册</span>
+    <a href="http://www.rubik.com.cn/fridrich2.htm#alglist" target="_blank" rel="noopener noreferrer">魔方小站 OLL 3.0 原教程</a>
+  </footer>
+
+  <dialog id="lesson-dialog" class="lesson-dialog" aria-labelledby="case-title">
+    <form method="dialog" class="lesson-dialog-bar"><button class="close-button" autofocus>收起图解</button></form>
+  </dialog>
+
+  <dialog id="notation-dialog" aria-labelledby="notation-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="notation-title">转动记号</h2>
+        <form method="dialog"><button class="close-button" aria-label="关闭转动记号" autofocus>关闭</button></form>
+      </div>
+      <p>公式从左往右读。转动某一面时，想象正对那个面。单个面字母表示顺时针转 90°。</p>
+      <dl class="notation-list">
+        <div><dt>R / L</dt><dd>右面 / 左面，各转动一层。</dd></div>
+        <div><dt>U / D</dt><dd>顶面 / 底面。判断 D 的顺逆时针时，想象从下往上看底面。</dd></div>
+        <div><dt>F / B</dt><dd>前面 / 后面。判断 B 的方向时，想象正对背面。</dd></div>
+        <div><dt>r / l / f</dt><dd>右边两层 / 左边两层 / 前面两层，都带上相邻的中间层。</dd></div>
+        <div><dt>R′</dt><dd>撇号表示逆时针转 90°，其他字母同理。</dd></div>
+        <div><dt>U2 / R2′</dt><dd>数字 2 表示转 180°。R2′ 按逆时针转半圈。</dd></div>
+        <div><dt>(…)2</dt><dd>括号内的一整组动作连续做两遍。只有括号时，按分段做一遍。</dd></div>
+        <div><dt>M下 / M上</dt><dd>只转左右两面之间的中层。从前面看，M下 把中列向下拨，M上 把中列向上拨，分别记作 M 和 M′。</dd></div>
+        <div><dt>E′</dt><dd>只转上下两面之间的中层。从当前顶面往下看，顺时针转 90°。</dd></div>
+        <div><dt>x / y′</dt><dd>x 让整个魔方沿 R 的方向转，原来的前面朝上。y′ 从上看逆时针转整个魔方，原来的左面朝前。转体后的字母按新握法读。</dd></div>
+      </dl>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf9">
+  <meta name="description" content="按魔方小站的 12 组顺序练习全部 41 个 F2L 情况，对照立体图和六面展开图，逐步练习角棱配对入槽。">
+  <title>F2L 前两层 · CFOP 练习册</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="f2l-lessons.js"></script>
+  <script defer src="cube.js"></script>
+  <script defer src="f2l-view.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-module="f2l">
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="./index.html" aria-label="CFOP 练习册首页">
+        <canvas id="brand-cube" width="36" height="33" aria-hidden="true"></canvas>
+        <span><b>CFOP</b> 练习册</span>
+      </a>
+      <nav class="module-nav" aria-label="学习模块">
+        <a href="./f2l.html" aria-label="F2L 前两层" aria-current="page">F2L</a>
+        <a href="./index.html" aria-label="OLL 顶层朝向">OLL</a>
+      </nav>
+      <nav class="page-tools" aria-label="页面导航">
+        <a href="#catalog">公式索引</a>
+        <button type="button" id="open-notation" aria-haspopup="dialog">转动记号</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <header class="page-intro">
+      <h1><span lang="en">F2L</span> 前两层</h1>
+      <p>做好白色底十字，白心朝下。找一个白角，用它另外两色找到对应的棱块，把这一对送进两色中心之间的槽。四对归位，就完成了前两层。</p>
+      <p class="print-legend">绿心朝前，橙心朝右。圆点标出白绿橙角，菱形标出绿橙棱，灰格可忽略。</p>
+    </header>
+
+    <div id="lesson-dock" class="lesson-dock">
+      <section class="lesson f2l-lesson" id="lesson" aria-labelledby="case-title">
+        <div class="case-intro">
+          <div class="case-meta"><span id="case-id" class="case-id"></span><span id="case-group"></span></div>
+          <h2 id="case-title" tabindex="-1">角棱配对</h2>
+          <p id="recognition"></p>
+        </div>
+        <figure class="diagram-panel f2l-panel">
+          <div class="diagram-heading">
+            <strong id="pair-status">目标角棱</strong>
+            <span class="piece-key"><span><i aria-hidden="true">●</i> 角块</span><span><i aria-hidden="true">◆</i> 棱块</span></span>
+          </div>
+          <div class="diagram-pair">
+            <div class="diagram-view physical">
+              <canvas id="physical-cube" role="img" width="272" height="248" aria-label="角棱立体图"></canvas>
+              <span class="view-label"><span class="view-type">立体图 · </span><span id="front-label">绿前橙右</span></span>
+            </div>
+            <div class="diagram-view net">
+              <canvas id="pair-net" role="img" width="180" height="134" aria-label="角棱六面展开图"></canvas>
+              <span class="view-label">六面展开图</span>
+            </div>
+          </div>
+        </figure>
+        <div class="case-instructions">
+          <div class="formula-box">
+            <div class="formula-label">转动公式</div>
+            <div class="formula" id="algorithm" lang="en"></div>
+          </div>
+          <div class="move-player">
+            <div class="move-caption" aria-live="polite"><strong id="move-label"></strong><span id="move-hint"></span></div>
+            <div class="move-controls">
+              <button type="button" id="back-move">上一步</button>
+              <div class="move-progress">
+                <input type="range" id="move-step" min="0" max="3" value="0" aria-label="选择公式步骤">
+                <span id="move-count"></span>
+              </div>
+              <button type="button" id="forward-move">下一步</button>
+            </div>
+          </div>
+          <p class="tip"><strong>手法提示</strong><span id="case-tip"></span></p>
+          <p class="slot-check"><strong>入槽检查</strong>白贴朝下，角棱的绿贴与绿心对齐，橙贴与橙心对齐。</p>
+        </div>
+        <nav class="case-nav" aria-label="切换公式">
+          <span id="position" class="position"></span>
+          <button type="button" id="open-lesson" aria-haspopup="dialog" aria-controls="lesson-dialog">展开图解</button>
+          <div class="step-buttons">
+            <button type="button" id="previous">上一式</button>
+            <button type="button" id="next">下一式</button>
+          </div>
+        </nav>
+      </section>
+    </div>
+    <span class="sr-only" role="status" id="case-status"></span>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-header">
+        <h2 id="catalog-title">公式索引</h2>
+        <label class="group-picker">原教程分组 <select id="group-select"></select></label>
+      </div>
+      <p class="catalog-note" id="catalog-note"></p>
+      <div id="case-grid" class="case-grid"></div>
+    </section>
+    <noscript><p>请启用浏览器的 JavaScript，以显示角棱示意图和转动步骤。</p></noscript>
+  </main>
+
+  <footer class="page-width site-footer">
+    <span>CFOP 练习册</span>
+    <a href="http://www.rubik.com.cn/fridrich.htm" target="_blank" rel="noopener noreferrer">魔方小站 F2L 3.0 原教程</a>
+  </footer>
+
+  <dialog id="lesson-dialog" class="lesson-dialog" aria-labelledby="case-title">
+    <form method="dialog" class="lesson-dialog-bar"><button class="close-button" autofocus>收起图解</button></form>
+  </dialog>
+
+  <dialog id="notation-dialog" aria-labelledby="notation-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="notation-title">转动记号</h2>
+        <form method="dialog"><button class="close-button" aria-label="关闭转动记号" autofocus>关闭</button></form>
+      </div>
+      <p>展开图的字母表示当前握法的六个面。读公式时，想象正对要转的那一面，按从左到右的顺序做。</p>
+      <dl class="notation-list">
+        <div><dt>U / D</dt><dd>顶面 / 底面。判断底面的方向时，从下往上看。</dd></div>
+        <div><dt>F / B</dt><dd>前面 / 后面。F 是此刻朝向你的那面。</dd></div>
+        <div><dt>R / L</dt><dd>右面 / 左面。单写一个面字母表示顺时针转 90°。</dd></div>
+        <div><dt>R′ / U2′</dt><dd>撇号表示逆时针，数字 2 表示半圈。U2′ 从上面看逆时针转 180°。</dd></div>
+        <div><dt>d / d′</dt><dd>底下两层一起转，顶层不动。从底面看，d 顺时针，d′ 逆时针。</dd></div>
+        <div><dt>y / y′</dt><dd>从上方看，顺时针或逆时针转动整个魔方。y 让原右面朝前，y′ 让原左面朝前。</dd></div>
+        <div><dt>(…) / (…)2</dt><dd>括号把一组连贯动作放在一起。括号后的 2 表示整组做两遍。</dd></div>
+      </dl>
+    </div>
+  </dialog>
+</body>
+</html>
