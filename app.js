@@ -5,7 +5,7 @@
     switch (document.body.dataset.module) {
       case "f2l": return { lessons: f2lLessons, groups: f2lGroups, view: f2lView, numbered: true };
       case "pll": return { lessons: pllLessons, groups: pllGroups, view: pllView };
-      default: return { lessons: ollLessons, groups: ollGroups };
+      default: return { lessons: ollLessons, groups: ollGroups, view: ollView };
     }
   }
   const { lessons, groups, view, numbered } = currentCourse();
@@ -25,7 +25,6 @@
       `<a href="${caseLink(id)}" aria-label="查看公式 ${id}">${label}</a>`);
   }
 
-  const drawCard = view ? view.drawCard : cubeArt.drawTop;
   const cards = lessons.map((lesson, i) => {
     const card = document.createElement("a");
     card.className = "case-card";
@@ -36,7 +35,7 @@
         <span class="card-heading"><b>${lesson.id}</b><strong>${lesson.title}</strong></span>
         <span class="card-formula" lang="en">${displayAlg(lesson.alg)}</span>
       </span>`;
-    drawCard(card.querySelector("canvas"), states[i]);
+    view.drawCard(card.querySelector("canvas"), states[i]);
     byId("case-grid").append(card);
     return card;
   });
@@ -79,16 +78,7 @@
     byId("case-group").textContent = [`第 ${group} 组`, groups[group - 1].title].filter(Boolean).join("　");
     byId("case-title").textContent = lesson.title;
     if (lesson.recognize) byId("recognition").innerHTML = linkCaseReferences(lesson.recognize);
-    if (view) {
-      view.show(lesson, states[index]);
-    } else {
-      const chunks = displayAlg(lesson.alg).match(/\([^)]+\)2?|[^\s]+/g);
-      byId("algorithm").innerHTML = chunks.map(chunk => `<span>${chunk}</span>`).join(" ");
-      cubeArt.drawCube(byId("physical-cube"), states[index]);
-      cubeArt.drawTop(byId("top-diagram"), states[index]);
-      byId("physical-cube").setAttribute("aria-label", `${lesson.title}的立体摆位图，黄色中心在上、白色中心在下，绿色中心朝前。`);
-      byId("top-diagram").setAttribute("aria-label", `${lesson.title}的俯视图。${lesson.recognize}`);
-    }
+    view.show(lesson, states[index]);
     byId("case-tip").innerHTML = linkCaseReferences(lesson.tip);
     byId("position").innerHTML = `第 <b>${index + 1}</b> / ${lessons.length} 式`;
     byId("previous").disabled = index === 0;

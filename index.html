@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="lessons.js"></script>
   <script defer src="cube.js"></script>
+  <script defer src="move-player.js"></script>
+  <script defer src="oll-view.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body data-module="oll">
   <header class="site-header">
     <div class="page-width header-inner">
       <a class="brand" href="./index.html" aria-label="CFOP 练习册首页">
@@ -39,7 +41,7 @@
     </header>
 
     <div id="lesson-dock" class="lesson-dock">
-      <section class="lesson" id="lesson" aria-labelledby="case-title">
+      <section class="lesson step-lesson" id="lesson" aria-labelledby="case-title">
         <div class="case-intro">
           <div class="case-meta"><span id="case-id" class="case-id"></span><span id="case-group"></span></div>
           <h2 id="case-title" tabindex="-1">公式图解</h2>
@@ -47,18 +49,18 @@
         </div>
         <figure class="diagram-panel">
           <div class="diagram-heading">
-            <strong>起手摆位</strong>
-            <span class="orientation"><i class="sticker yellow"></i>黄面朝上<i class="sticker white"></i>白面朝下</span>
+            <strong id="oll-phase">起手摆位</strong>
+            <span class="view-label" id="front-label"></span>
           </div>
           <div class="diagram-pair">
             <div class="diagram-view physical">
-              <canvas id="physical-cube" role="img" width="272" height="248" aria-label="起手摆位的立体图"></canvas>
-              <span class="view-label">立体图（绿心朝前）</span>
+              <canvas id="physical-cube" role="img" width="272" height="248" aria-label="顶层朝向的立体图"></canvas>
+              <span class="view-label">立体图</span>
             </div>
             <div class="diagram-view flat">
               <canvas id="top-diagram" role="img" width="136" height="136" aria-label="黄色贴纸的俯视图"></canvas>
               <span class="front-edge"><i></i>前<i></i></span>
-              <span class="view-label">俯视图</span>
+              <span class="view-label"><span class="view-type">俯视图 · </span><span id="yellow-facing"></span></span>
             </div>
           </div>
           <figcaption>只需对齐黄贴纸。俯视图下边朝前，短黄条在侧面。</figcaption>
@@ -67,6 +69,17 @@
           <div class="formula-box">
             <div class="formula-label">转动公式</div>
             <div class="formula" id="algorithm" lang="en"></div>
+          </div>
+          <div class="move-player">
+            <div class="move-caption" aria-live="polite"><strong id="move-label"></strong><span id="move-hint"></span></div>
+            <div class="move-controls">
+              <button type="button" id="back-move">上一步</button>
+              <div class="move-progress">
+                <input type="range" id="move-step" min="0" value="0" aria-label="选择公式步骤">
+                <span id="move-count"></span>
+              </div>
+              <button type="button" id="forward-move">下一步</button>
+            </div>
           </div>
           <p class="tip"><strong>手法提示</strong><span id="case-tip"></span></p>
         </div>

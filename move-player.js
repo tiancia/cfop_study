@@ -14,6 +14,10 @@ function createMovePlayer(drawFrame) {
       if (move.includes("2")) return "把左右两面之间的中层转半圈。";
       return `从前面看，把中列向${move.endsWith("'") ? "上" : "下"}拨 90°。`;
     }
+    if (letter === "E") {
+      const fromAbove = move.endsWith("'") ? "顺时针" : "逆时针";
+      return `从当前顶面往下看，将水平中层${fromAbove}转 ${angle}。`;
+    }
     const face = rotationFaces[letter] || letter.toUpperCase();
     const layer = rotationFaces[letter] ? "整个魔方" : letter === face ? "这一层" : "靠这面的两层";
     return `正对${directions[face]}面，将${layer}${direction}转 ${angle}。`;
