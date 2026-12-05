@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8faf9">
-  <meta name="description" content="按魔方小站的 12 组顺序练习全部 41 个 F2L 情况，对照立体图和六面展开图，逐步练习角棱配对入槽。">
+  <meta name="description" content="按魔方小站的 12 组顺序练习 41 个 F2L 情况，对照立体图和六面展开图，从同一起手逐步比较常见情况的不同解法。">
   <title>F2L 前两层 · CFOP 练习册</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="stylesheet" href="styles.css">
@@ -65,7 +65,10 @@
         </figure>
         <div class="case-instructions">
           <div class="formula-box">
-            <div class="formula-label">转动公式</div>
+            <div class="formula-heading">
+              <span class="formula-label">转动公式</span>
+              <div id="solution-options" class="solution-options" role="radiogroup" aria-label="选择解法" hidden></div>
+            </div>
             <div class="formula" id="algorithm" lang="en"></div>
           </div>
           <div class="move-player">
@@ -126,6 +129,7 @@
         <div><dt>F / B</dt><dd>前面 / 后面。F 是此刻朝向你的那面。</dd></div>
         <div><dt>R / L</dt><dd>右面 / 左面。单写一个面字母表示顺时针转 90°。</dd></div>
         <div><dt>R′ / U2′</dt><dd>撇号表示逆时针，数字 2 表示半圈。U2′ 从上面看逆时针转 180°。</dd></div>
+        <div><dt>M / M′</dt><dd>转左右两面之间的中层。从前面看，M 把中列向下拨，M′ 把中列向上拨。</dd></div>
         <div><dt>d / d′</dt><dd>底下两层一起转，顶层不动。从底面看，d 顺时针，d′ 逆时针。</dd></div>
         <div><dt>y / y′</dt><dd>从上方看，顺时针或逆时针转动整个魔方。y 让原右面朝前，y′ 让原左面朝前。</dd></div>
         <div><dt>(…) / (…)2</dt><dd>括号把一组连贯动作放在一起。括号后的 2 表示整组做两遍。</dd></div>

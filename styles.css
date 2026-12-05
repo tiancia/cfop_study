@@ -66,6 +66,10 @@ h1 span { font-weight: 730; }
 .case-instructions { grid-area: instructions; padding-top: 1.05rem; }
 .formula-box { padding: .65rem .95rem .78rem; background: #fff7d5; border-left: .25rem solid #e5b936; border-radius: .18rem .55rem .55rem .18rem; }
 .formula-label { color: #6b591e; font-size: .78rem; font-weight: 650; }
+.formula-heading, .solution-options { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .8rem; }
+.solution-options label { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.65rem; color: #595331; font-size: .85rem; cursor: pointer; }
+.solution-options label:has(:checked) { color: var(--teal); font-weight: 650; }
+.solution-options input { margin: 0; accent-color: var(--teal); }
 .formula { display: flex; flex-wrap: wrap; column-gap: .45em; margin-top: .17rem; font-family: var(--mono); font-size: clamp(1.22rem, 1.6vw, 1.54rem); font-weight: 600; line-height: 1.55; color: #233431; }
 .formula span { display: inline-block; max-width: 100%; }
 .tip { margin: .85rem 0 0; line-height: 1.75; color: var(--muted); font-size: .94rem; }
@@ -154,6 +158,7 @@ h1 span { font-weight: 730; }
 .card-heading { display: flex; gap: .48rem; align-items: baseline; flex-wrap: wrap; line-height: 1.4; }
 .card-heading b { color: var(--teal); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .card-heading strong { font-weight: 650; font-size: 1rem; }
+.card-solutions { color: var(--teal); font-size: .78rem; white-space: nowrap; }
 .card-formula { display: block; margin-top: .35rem; color: var(--muted); font: .85rem/1.55 var(--mono); }
 .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 0 1.65rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
 .site-footer a { text-decoration: underline; text-underline-offset: .2em; }

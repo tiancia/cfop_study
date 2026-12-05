@@ -12,6 +12,7 @@
   const groupOf = lesson => lesson.group ?? Number(lesson.id.split("-")[0]);
   const states = lessons.map(lesson => cubeArt.before(lesson.alg));
   const groupCounts = groups.map((_, i) => lessons.filter(lesson => groupOf(lesson) === i + 1).length);
+  const solutionOptions = byId("solution-options");
   let selected = 0;
   let filter = 0;
 
@@ -29,10 +30,12 @@
     const card = document.createElement("a");
     card.className = "case-card";
     card.href = caseLink(lesson.id);
+    const solutionCount = lesson.alternatives?.length
+      ? `<span class="card-solutions">${lesson.alternatives.length + 1} 种解法</span>` : "";
     card.innerHTML = `
       <canvas aria-hidden="true"></canvas>
       <span class="card-copy">
-        <span class="card-heading"><b>${lesson.id}</b><strong>${lesson.title}</strong></span>
+        <span class="card-heading"><b>${lesson.id}</b><strong>${lesson.title}</strong>${solutionCount}</span>
         <span class="card-formula" lang="en">${displayAlg(lesson.alg)}</span>
       </span>`;
     view.drawCard(card.querySelector("canvas"), states[i]);
@@ -70,6 +73,29 @@
       : groups[group - 1].description;
   }
 
+  function showSolutions(lesson, start) {
+    function play(solution) {
+      view.show(solution, start);
+      byId("case-tip").innerHTML = linkCaseReferences(solution.tip);
+    }
+    play(lesson);
+    if (!solutionOptions) return;
+    solutionOptions.replaceChildren();
+    solutionOptions.hidden = !lesson.alternatives?.length;
+    if (solutionOptions.hidden) return;
+
+    for (const solution of [lesson, ...lesson.alternatives]) {
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "solution";
+      radio.checked = solution === lesson;
+      radio.addEventListener("change", () => play(solution));
+      const label = document.createElement("label");
+      label.append(radio, solution.label ?? "原式");
+      solutionOptions.append(label);
+    }
+  }
+
   function renderLesson(index) {
     selected = index;
     const lesson = lessons[index];
@@ -78,8 +104,7 @@
     byId("case-group").textContent = [`第 ${group} 组`, groups[group - 1].title].filter(Boolean).join("　");
     byId("case-title").textContent = lesson.title;
     if (lesson.recognize) byId("recognition").innerHTML = linkCaseReferences(lesson.recognize);
-    view.show(lesson, states[index]);
-    byId("case-tip").innerHTML = linkCaseReferences(lesson.tip);
+    showSolutions(lesson, states[index]);
     byId("position").innerHTML = `第 <b>${index + 1}</b> / ${lessons.length} 式`;
     byId("previous").disabled = index === 0;
     byId("next").disabled = index === lessons.length - 1;
